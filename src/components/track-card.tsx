@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { Check, Copy, ExternalLink, Heart, MessageSquareReply, SkipForward, UserCheck, UserPlus, X as XIcon } from "lucide-react"
+import { Check, Copy, ExternalLink, Heart, MessageSquareReply, SkipForward, UserCheck, UserPlus } from "lucide-react"
 import { finishTask, trackStep } from "@/app/actions"
 import { FLOW, postsUrl, type Step, type Track } from "@/lib/stages"
 import { Score } from "./badges"
@@ -33,7 +33,6 @@ export function TrackCard({ track: k, step, fromHandle }: { track: Track; step: 
   const finish = (status: "sent" | "skipped" | "replied", doneText: string) => task && run(() => finishTask({
     id: task.id, status, body: body !== task.body ? body : undefined, reply, label,
   }), doneText)
-  const drop = () => { if (confirm(`Drop ${l.name || l.handle}? They won't come back to you.`)) step_("drop", "dropped") }
   const copy = async () => {
     await navigator.clipboard.writeText(body)
     setCopied(true)
@@ -85,7 +84,7 @@ export function TrackCard({ track: k, step, fromHandle }: { track: Track; step: 
         <p className="text-sm">
           {k.channel === "linkedin" ? "Request sent" : "Followed"} {step.since === 0 ? "today" : `${step.since} day${step.since === 1 ? "" : "s"} ago`}.
           {k.channel === "linkedin" && ` Your first message shows ${FLOW.LINKEDIN_DM_AFTER_ACCEPT_DAYS} days after they accept.`}
-          {stale && <span className="text-rose-600"> No answer in {FLOW.GIVE_UP_DAYS}+ days: probably safe to drop.</span>}
+          {stale && <span className="text-rose-600"> No answer in {FLOW.GIVE_UP_DAYS}+ days.</span>}
         </p>
       )}
 
@@ -135,8 +134,6 @@ export function TrackCard({ track: k, step, fromHandle }: { track: Track; step: 
             <SkipForward className="size-4" /> Skip message</button>
         </>)}
 
-        <button type="button" onClick={drop} disabled={pending} className="btn text-muted" title="Stop working this lead">
-          <XIcon className="size-4" /> Drop</button>
         {fromHandle && <span className="ml-auto text-xs text-muted">from {fromHandle}</span>}
       </div>
 
