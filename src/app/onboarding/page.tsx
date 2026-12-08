@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation"
+import { Brand } from "@/components/brand"
 import { ChannelForm } from "@/components/channel-form"
 import type { RepChannel } from "@/lib/channels"
 import { eq, sb } from "@/lib/db"
@@ -14,9 +15,10 @@ export default async function Onboarding() {
   ])
   return (
     <div className="mx-auto max-w-3xl space-y-6">
+      <div className="border-b border-line pb-3"><Brand /></div>
       <div>
-        <p className="text-sm text-muted">Welcome{rep.name ? `, ${rep.name.split(" ")[0]}` : ""}</p>
-        <h1 className="text-2xl font-semibold tracking-tight">Where will you send from?</h1>
+        <p className="eyebrow">Welcome{rep.name ? `, ${rep.name.split(" ")[0]}` : ""}</p>
+        <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">Where will you <span className="font-serif font-normal italic">send from?</span></h1>
         <p className="mt-1 text-sm text-muted">
           Pick every medium you&apos;re on and add the account you&apos;ll use. Leads for each one are assigned to you every
           day, and each message shows which of your accounts to send it from. You can change this later in Settings.

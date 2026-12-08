@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation"
 import { signIn } from "@/auth"
+import { Brand } from "@/components/brand"
 import { currentRep } from "@/lib/session"
 
 const ERRORS: Record<string, string> = {
@@ -13,19 +14,24 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   if (await currentRep()) redirect("/")
   const { error } = await searchParams
   return (
-    <div className="flex min-h-[70vh] items-center justify-center">
-      <div className="card w-full max-w-sm space-y-5 p-8 text-center">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">Sales team</h1>
-          <p className="mt-1 text-sm text-muted">Sign in to get today&apos;s leads.</p>
+    <div className="flex min-h-[85dvh] flex-col items-center justify-center gap-8 py-8">
+      <Brand size="lg" />
+      <div className="card w-full max-w-sm space-y-6 p-7 text-center shadow-[0_30px_80px_-40px_var(--brand-to)] sm:p-8">
+        <div className="space-y-2">
+          <p className="eyebrow">Sales team</p>
+          <h1 className="text-[28px] leading-tight font-semibold">
+            Today&apos;s leads, <span className="font-serif font-normal italic">ready to work.</span>
+          </h1>
+          <p className="text-sm text-muted">Engage, connect, message, follow up. Sign in with the Google account you were invited with.</p>
         </div>
-        {error && <p className="rounded-md bg-rose-500/10 px-3 py-2 text-sm text-rose-700 dark:text-rose-300">{ERRORS[error] || "Sign-in failed. Try again."}</p>}
+        {error && <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-700 dark:text-rose-300">{ERRORS[error] || "Sign-in failed. Try again."}</p>}
         <form action={async () => { "use server"; await signIn("google", { redirectTo: "/" }) }}>
-          <button className="btn w-full h-10">
+          <button className="btn h-11 w-full text-[15px]">
             <GoogleMark /> Continue with Google
           </button>
         </form>
       </div>
+      <p className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">Invite only · scalematrixai.com</p>
     </div>
   )
 }

@@ -45,7 +45,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="space-y-5">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Today&apos;s leads</h1>
+        <h1 className="text-2xl font-semibold sm:text-3xl">Today&apos;s <span className="font-serif font-normal italic">leads</span></h1>
         <p className="text-sm text-muted">
           {sync ? <>Engine last synced {new Date(sync.updated_at).toLocaleString()}. New leads arrive when it runs.</> : "Waiting for the engine's first sync."}
         </p>

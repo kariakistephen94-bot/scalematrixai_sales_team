@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
+/* ScaleMatrix AI. Dark first, like scalematrixai.com; a light version for people whose system is set to light. */
 :root {
-  --bg: #fafafa;
+  --bg: #f7f6fb;
   --panel: #ffffff;
-  --fg: #18181b;
-  --muted: #71717a;
-  --line: #e4e4e7;
-  --soft: #f4f4f5;
-  --accent: #4f46e5;
+  --fg: #121119;
+  --muted: #6c6880;
+  --line: #e5e2f0;
+  --soft: #f0eef8;
+  --accent: #5b52dc;
   --accent-fg: #ffffff;
+  --accent-soft: #5b52dc1a;
+  --brand-from: #7a73f6;
+  --brand-to: #5b52dc;
+  --glow: #7a73f633;
+  --mint: #12996c;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #09090b;
-    --panel: #111113;
-    --fg: #f4f4f5;
-    --muted: #a1a1aa;
-    --line: #27272a;
-    --soft: #18181b;
-    --accent: #818cf8;
-    --accent-fg: #0b0b0f;
+    --bg: #07070b;
+    --panel: #0e0d14;
+    --fg: #f4f3fa;
+    --muted: #9a97ab;
+    --line: #ffffff17;
+    --soft: #ffffff0b;
+    --accent: #8d88ff;
+    --accent-fg: #0b0a14;
+    --accent-soft: #8d88ff24;
+    --brand-from: #7a73f6;
+    --brand-to: #5b52dc;
+    --glow: #7a73f62e;
+    --mint: #60dbb0;
+    color-scheme: dark;
   }
 }
 
@@ -33,24 +46,54 @@
   --color-soft: var(--soft);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-soft: var(--accent-soft);
+  --color-mint: var(--mint);
+  --font-sans: var(--font-inter-tight);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-serif: var(--font-instrument-serif);
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
+  min-height: 100dvh;
+}
+/* the soft violet glow at the top of every page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 420px;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(60% 100% at 50% 0%, var(--glow), transparent 70%);
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.025em;
 }
 
 .input {
-  @apply h-9 rounded-md border border-line bg-panel px-3 text-sm outline-none focus:border-accent;
+  @apply h-9 rounded-[10px] border border-line bg-panel px-3 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25;
 }
 .btn {
-  @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-panel px-3 text-sm font-medium hover:bg-soft disabled:opacity-50;
+  @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] border border-line bg-panel px-3 text-sm font-medium transition hover:bg-soft hover:border-accent/40 disabled:opacity-50;
 }
 .btn-primary {
-  @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-accent px-3 text-sm font-medium text-accent-fg hover:opacity-90 disabled:opacity-50;
+  @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-white transition hover:brightness-110 disabled:opacity-50;
+  background: linear-gradient(var(--brand-from), var(--brand-to));
+  box-shadow: inset 0 1px 0 #ffffff33, 0 6px 20px -8px var(--brand-to);
 }
 .card {
-  @apply rounded-xl border border-line bg-panel;
+  @apply rounded-2xl border border-line bg-panel;
+}
+/* small uppercase labels, like the site's mono eyebrows */
+.eyebrow {
+  @apply font-mono text-[11px] font-medium tracking-[0.12em] text-muted uppercase;
+}
+.brand-text {
+  background: linear-gradient(135deg, #d9c9ff, #8d88ff 55%, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
